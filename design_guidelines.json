@@ -1,0 +1,127 @@
+{
+  "theme_and_archetype": {
+    "domain": "Hardware Engineering & Robotics",
+    "theme": "Dark",
+    "archetype": "Archetype 7: Electric & Neon (Cyber-Industrial)",
+    "reasoning": "Fits the user's specific request for a Deep Slate, Industrial Orange, and Neon Cyan aesthetic. The dark background emphasizes the neon accents, creating a high-tech, machine-oriented feel appropriate for an engineering Kickstarter landing page."
+  },
+  "colors": {
+    "background": {
+      "main": "#050505",
+      "surface": "#111111",
+      "surface_glass": "rgba(17, 17, 17, 0.7)"
+    },
+    "primary": "#ff5e00",
+    "accent": "#00f3ff",
+    "text": {
+      "primary": "#ffffff",
+      "secondary": "#a3a3a3",
+      "muted": "#737373"
+    },
+    "border": "rgba(255, 255, 255, 0.1)"
+  },
+  "typography": {
+    "fonts": {
+      "headings": "Montserrat, sans-serif",
+      "body": "Open Sans, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scales": {
+      "h1": "text-5xl sm:text-6xl md:text-7xl font-black tracking-tighter uppercase text-white",
+      "h2": "text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white",
+      "h3": "text-2xl sm:text-3xl font-semibold tracking-tight text-white",
+      "body": "text-base md:text-lg leading-relaxed text-[#a3a3a3]",
+      "overline": "text-sm font-bold tracking-[0.2em] text-[#00f3ff] uppercase"
+    }
+  },
+  "layout_and_spacing": {
+    "general": "Generous spacing. Use py-24 or py-32 for section padding. Container max-width to center content.",
+    "hero": "min-h-[90vh] flex flex-col justify-center relative overflow-hidden",
+    "grid_system": "Bento Grid (Control Room Grid) for Technical Requirements. grid-cols-1 md:grid-cols-3 gap-6. Use col-span-2 for primary features.",
+    "cards": "1px subtle border border-white/10. Dark flat backgrounds (#111111). On hover: border-[#ff5e00]/50 and slight -translate-y-1."
+  },
+  "interactions_and_motion": {
+    "library": "aos (Animate On Scroll) or framer-motion",
+    "animations": {
+      "scroll_reveal": "Implement smooth scroll reveal animations on all major sections using Animate On Scroll (AOS). Example: data-aos='fade-up' or framer-motion 'whileInView'.",
+      "hover_effects": "Buttons scale up slightly (1.02), borders glow with accent colors. Cards lift slightly.",
+      "glassmorphism": "Used selectively on navbar or sticky elements: backdrop-blur-xl bg-black/60 border-b border-white/10."
+    }
+  },
+  "components": {
+    "buttons": "Primary CTA: bg-[#ff5e00] text-white font-bold tracking-wide uppercase px-8 py-4 rounded-none hover:bg-[#e05300] transition-colors. Secondary: border border-[#00f3ff] text-[#00f3ff] hover:bg-[#00f3ff]/10.",
+    "timeline": "Vertical line with glowing nodes (#00f3ff) connecting the 3 stages. Image on one side, text on the other. Alternate sides on desktop.",
+    "bento_cards": "Flat solid surfaces. border-white/10. High contrast text. Use Lucide icons tinted to #00f3ff."
+  },
+  "testing_attributes": {
+    "instruction": "CRITICAL: All interactive and key informational elements MUST include a data-testid attribute.",
+    "convention": "kebab-case, role-based (e.g., 'hero-cta-button', 'timeline-alpha-card', 'author-nazar-profile')."
+  },
+  "media": {
+    "instructions_to_main_agent": "Use these image URLs instead of grey placeholders to adhere to high-quality design standards. They fit the requested Cyber-Industrial hardware aesthetic. Implement them with proper object-cover and overlays.",
+    "image_urls": {
+      "hero_background": {
+        "url": "https://images.unsplash.com/photo-1532186773960-85649e5cb70b?auto=format&fit=crop&q=80",
+        "description": "Dark industrial machine environment to serve as a moody background for the hero. Use with a heavy black/slate gradient overlay."
+      },
+      "tech_board": {
+        "url": "https://images.unsplash.com/photo-1559819614-81fea9efd090?auto=format&fit=crop&q=80",
+        "description": "Arduino/circuit board macro shot for the technical requirements section."
+      },
+      "timeline_alpha": {
+        "url": "https://images.unsplash.com/photo-1771848194269-2e3b89b6465b?auto=format&fit=crop&q=80",
+        "description": "Cardboard prototype aesthetic representation for Phase 1."
+      },
+      "timeline_beta": {
+        "url": "https://images.unsplash.com/photo-1758295746012-41650245a9bb?auto=format&fit=crop&q=80",
+        "description": "Lab equipment and multimeter representing the Beta PVC/wiring phase."
+      },
+      "timeline_final": {
+        "url": "https://images.unsplash.com/photo-1679568293627-09da86dcfd61?auto=format&fit=crop&q=80",
+        "description": "Laser cut wood model representing the final plywood structure."
+      },
+      "author_nazar": {
+        "url": "https://images.pexels.com/photos/11008275/pexels-photo-11008275.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Moody portrait for Lead Engineer Nazar."
+      },
+      "author_alisher": {
+        "url": "https://images.pexels.com/photos/16698438/pexels-photo-16698438.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Moody portrait for Lead Designer Alisher."
+      }
+    }
+  },
+  "sections_structure": [
+    {
+      "name": "Header",
+      "features": "Fixed/Sticky top nav. Glassmorphism backdrop. Logo + Navigation links + 'Back Project' button."
+    },
+    {
+      "name": "Hero",
+      "features": "H1: 'BEAT THE MACHINE'. Overlay dark gradient over hero background image. Primary CTA: 'Support Our Research'. Cyber-Industrial styling."
+    },
+    {
+      "name": "Detailed Project Description",
+      "features": "Focus on typography and reading experience. Left aligned text. Explain the problem, solution, and uniqueness. Use subtle accent lines (border-l-4 border-[#ff5e00])."
+    },
+    {
+      "name": "Functional & Technical Requirements",
+      "features": "Bento grid layout. Cards for Servos, Springs, Arduino, C++ logic. Icons + short descriptions. Include macro circuit image."
+    },
+    {
+      "name": "Development Evolution Timeline",
+      "features": "Alternating timeline layout. 3 visual stages: Alpha (Cardboard), Beta (PVC), Final (Plywood). High contrast visuals."
+    },
+    {
+      "name": "About the Authors",
+      "features": "2-column grid. Dark cards with subtle border. Nazar (Lead Engineer) and Alisher (Lead Designer). Include social links."
+    },
+    {
+      "name": "Future Roadmap",
+      "features": "Terminal/Retro-futurism aesthetic. Monospace font (JetBrains Mono) for technical milestones: CV Camera, LCD Scoring."
+    },
+    {
+      "name": "Footer",
+      "features": "Dark section, minimal links, final strong CTA."
+    }
+  ]
+}
