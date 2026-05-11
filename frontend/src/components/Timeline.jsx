@@ -5,10 +5,12 @@ import alphaPhoto from "@/assets/alpha.jpeg";
 import betaPhoto from "@/assets/beta.jpeg";
 import finalHandPhoto from "@/assets/final-hand.jpeg";
 import finalInternalsPhoto from "@/assets/final-internals.jpeg";
+import sponsorPhoto from "@/assets/sponsor.jpeg";
 
 const SPONSOR = {
     name: "Meruert Tulegenovna",
     role: "Head Coach · Kazakhstan National Team in Rhythmic",
+    photo: sponsorPhoto,
 };
 
 const stages = [
@@ -243,18 +245,31 @@ const TimelineStage = ({ s, index }) => {
                         <div className="p-6 md:p-10 grid lg:grid-cols-12 gap-8">
                             {/* Sponsor identity */}
                             <div className="lg:col-span-4">
-                                <div className="font-mono text-[10px] tracking-[0.3em] text-[#737373] mb-3">
+                                <div className="font-mono text-[10px] tracking-[0.3em] text-[#737373] mb-4">
                                     // SPONSOR FEEDBACK
                                 </div>
-                                <div className="flex items-start gap-3 mb-4">
-                                    <Quote
-                                        size={28}
-                                        className={
-                                            s.highlight
-                                                ? "text-[#ff5e00] shrink-0"
-                                                : "text-[#00f3ff] shrink-0"
-                                        }
-                                    />
+                                <div className="flex items-start gap-4 mb-4">
+                                    <div className="relative shrink-0">
+                                        <img
+                                            src={SPONSOR.photo}
+                                            alt={`${SPONSOR.name} — sponsor`}
+                                            data-testid={`timeline-stage-${s.codename.toLowerCase()}-sponsor-photo`}
+                                            className={`w-16 h-16 md:w-20 md:h-20 rounded-full object-cover border-2 ${
+                                                s.highlight
+                                                    ? "border-[#ff5e00]"
+                                                    : "border-[#00f3ff]"
+                                            }`}
+                                        />
+                                        <span
+                                            className={`absolute -bottom-1 -right-1 w-7 h-7 grid place-items-center rounded-full bg-[#050505] border ${
+                                                s.highlight
+                                                    ? "border-[#ff5e00] text-[#ff5e00]"
+                                                    : "border-[#00f3ff] text-[#00f3ff]"
+                                            }`}
+                                        >
+                                            <Quote size={12} />
+                                        </span>
+                                    </div>
                                     <div>
                                         <div className="font-display font-bold text-lg md:text-xl leading-tight">
                                             {SPONSOR.name}
