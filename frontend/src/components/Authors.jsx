@@ -149,6 +149,9 @@ const Authors = () => {
                                                 <a
                                                     key={idx}
                                                     href="#"
+                                                    onClick={(e) =>
+                                                        e.preventDefault()
+                                                    }
                                                     aria-label="social link"
                                                     data-testid={`${a.testid}-social-${idx}`}
                                                     className="w-9 h-9 grid place-items-center border border-white/10 text-[#a3a3a3] hover:text-white hover:border-white/30 transition-colors"

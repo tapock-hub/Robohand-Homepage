@@ -58,7 +58,7 @@ const Navbar = () => {
                 </nav>
 
                 <a
-                    href="#support"
+                    href="#support-cta"
                     data-testid="navbar-support-button"
                     className="hidden md:inline-flex items-center gap-2 bg-[#ff5e00] hover:bg-[#e05300] text-white text-xs uppercase font-bold tracking-[0.2em] px-5 py-3 transition-colors"
                 >
@@ -93,7 +93,7 @@ const Navbar = () => {
                             </a>
                         ))}
                         <a
-                            href="#support"
+                            href="#support-cta"
                             onClick={() => setOpen(false)}
                             className="mt-2 inline-flex justify-center bg-[#ff5e00] text-white text-xs uppercase font-bold tracking-[0.2em] px-5 py-3"
                         >
