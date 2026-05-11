@@ -1,9 +1,15 @@
 import React from "react";
+import { Quote } from "lucide-react";
 import ImagePlaceholder from "./ImagePlaceholder";
 import alphaPhoto from "@/assets/alpha.jpeg";
 import betaPhoto from "@/assets/beta.jpeg";
 import finalHandPhoto from "@/assets/final-hand.jpeg";
 import finalInternalsPhoto from "@/assets/final-internals.jpeg";
+
+const SPONSOR = {
+    name: "Meruert Tulegenovna",
+    role: "Head Coach · Kazakhstan National Team in Rhythmic",
+};
 
 const stages = [
     {
@@ -19,6 +25,12 @@ const stages = [
         ],
         align: "left",
         photo: alphaPhoto,
+        sponsor: {
+            verdict: "A Promising Beginning",
+            quote: "The RoboHand project is off to a great start. While the use of cardboard may seem rudimentary, it is a classic and effective approach for rapid proof-of-concept testing. Most importantly, you have successfully validated the core logic of the Rock-Paper-Scissors game using the Arduino IDE.",
+            critical:
+                "The current circuit is highly unstable. To move to the next stage, you must address contact reliability and transition to a more durable frame material — cardboard will not withstand the repetitive mechanical stress from the servos.",
+        },
     },
     {
         version: "v2.0",
@@ -33,6 +45,12 @@ const stages = [
         ],
         align: "right",
         photo: betaPhoto,
+        sponsor: {
+            verdict: "Significant Engineering Progress",
+            quote: "There is significant progress in your engineering approach. Transitioning to a PVC body has greatly improved the structural durability. We were particularly impressed by the creative use of rubber bands for finger tension — a simple, cost-effective solution for returning the fingers to their neutral position.",
+            critical:
+                "Using 4 separate servos confirmed the functionality, but the system is becoming complex and power-hungry. Aesthetics still need refinement to attract a broader Kickstarter audience. The functional requirements, however, are clearly taking shape.",
+        },
     },
     {
         version: "v3.0",
@@ -51,13 +69,34 @@ const stages = [
         photo: finalHandPhoto,
         extraPhoto: finalInternalsPhoto,
         extraLabel: "INTERNALS · v3.0",
+        sponsor: {
+            verdict: "Ready For Public Launch",
+            quote: "This is exactly what we expected to see for the final deliverable. You have performed an outstanding job on both the visual identity and technical optimization.",
+            points: [
+                {
+                    label: "Design",
+                    text: "The use of precision laser-cut plywood gives the product a professional 'maker' aesthetic highly valued by the Kickstarter community.",
+                },
+                {
+                    label: "Engineering",
+                    text: "Replacing 4 weak servos with 2 high-torque ones through a mechanical linkage is a brilliant move for cost and reliability optimization.",
+                },
+                {
+                    label: "Refinement",
+                    text: "Switching from rubber bands to durable steel springs and adding a dedicated power switch makes this a complete, market-ready prototype.",
+                },
+            ],
+            critical:
+                "The team, consisting of Nazar (Lead Engineer) and Alisher (Lead Designer), has proven their capability to deliver a high-quality technical product. The project is ready for public launch and support.",
+        },
     },
 ];
 
 const TimelineStage = ({ s, index }) => {
     const isLeft = s.align === "left";
     return (
-        <div className="relative grid lg:grid-cols-12 gap-8 lg:gap-16 items-center">
+        <div className="relative">
+            <div className="relative grid lg:grid-cols-12 gap-8 lg:gap-16 items-center">
             {/* Node */}
             <div className="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
                 <div
@@ -179,6 +218,111 @@ const TimelineStage = ({ s, index }) => {
                     )}
                 </div>
             </div>
+            </div>
+
+            {/* Sponsor feedback block */}
+            {s.sponsor && (
+                <div
+                    className="mt-12 lg:mt-16"
+                    data-aos="fade-up"
+                    data-testid={`timeline-stage-${s.codename.toLowerCase()}-sponsor`}
+                >
+                    <div
+                        className={`relative border ${
+                            s.highlight
+                                ? "border-[#ff5e00]/40 bg-gradient-to-br from-[#0d0805] to-[#0a0a0a]"
+                                : "border-white/10 bg-[#0a0a0a]"
+                        }`}
+                    >
+                        {/* Side accent bar */}
+                        <span
+                            className={`absolute left-0 top-0 bottom-0 w-1 ${
+                                s.highlight ? "bg-[#ff5e00]" : "bg-[#00f3ff]"
+                            }`}
+                        />
+                        <div className="p-6 md:p-10 grid lg:grid-cols-12 gap-8">
+                            {/* Sponsor identity */}
+                            <div className="lg:col-span-4">
+                                <div className="font-mono text-[10px] tracking-[0.3em] text-[#737373] mb-3">
+                                    // SPONSOR FEEDBACK
+                                </div>
+                                <div className="flex items-start gap-3 mb-4">
+                                    <Quote
+                                        size={28}
+                                        className={
+                                            s.highlight
+                                                ? "text-[#ff5e00] shrink-0"
+                                                : "text-[#00f3ff] shrink-0"
+                                        }
+                                    />
+                                    <div>
+                                        <div className="font-display font-bold text-lg md:text-xl leading-tight">
+                                            {SPONSOR.name}
+                                        </div>
+                                        <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#a3a3a3] mt-2 leading-relaxed">
+                                            {SPONSOR.role}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div
+                                    className={`inline-block mt-2 px-3 py-1.5 font-mono text-[10px] tracking-[0.3em] border ${
+                                        s.highlight
+                                            ? "text-[#ff5e00] border-[#ff5e00]/40"
+                                            : "text-[#00f3ff] border-[#00f3ff]/40"
+                                    }`}
+                                >
+                                    VERDICT · {s.sponsor.verdict.toUpperCase()}
+                                </div>
+                            </div>
+
+                            {/* Sponsor quote */}
+                            <div className="lg:col-span-8 lg:border-l lg:border-white/10 lg:pl-10">
+                                <p className="text-base md:text-lg text-white leading-relaxed italic font-light">
+                                    “{s.sponsor.quote}”
+                                </p>
+
+                                {s.sponsor.points && (
+                                    <ul className="mt-6 space-y-3">
+                                        {s.sponsor.points.map((p, i) => (
+                                            <li
+                                                key={i}
+                                                className="flex items-start gap-4 text-sm md:text-base"
+                                            >
+                                                <span className="font-mono text-[10px] tracking-[0.3em] text-[#ff5e00] mt-1.5 shrink-0 min-w-[72px]">
+                                                    0{i + 1} ·{" "}
+                                                    {p.label.toUpperCase()}
+                                                </span>
+                                                <span className="text-[#a3a3a3] leading-relaxed">
+                                                    {p.text}
+                                                </span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
+
+                                {s.sponsor.critical && (
+                                    <div
+                                        className={`mt-6 border-l-2 pl-5 py-1 ${
+                                            s.highlight
+                                                ? "border-[#ff5e00]"
+                                                : "border-[#00f3ff]"
+                                        }`}
+                                    >
+                                        <div className="font-mono text-[10px] tracking-[0.3em] text-[#737373] mb-2">
+                                            {s.highlight
+                                                ? "// FINAL WORD"
+                                                : "// CRITICAL REMARK"}
+                                        </div>
+                                        <p className="text-sm md:text-base text-[#d1d1d1] leading-relaxed">
+                                            {s.sponsor.critical}
+                                        </p>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 };
