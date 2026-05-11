@@ -2,6 +2,8 @@ import React from "react";
 import ImagePlaceholder from "./ImagePlaceholder";
 import alphaPhoto from "@/assets/alpha.jpeg";
 import betaPhoto from "@/assets/beta.jpeg";
+import finalHandPhoto from "@/assets/final-hand.jpeg";
+import finalInternalsPhoto from "@/assets/final-internals.jpeg";
 
 const stages = [
     {
@@ -46,6 +48,9 @@ const stages = [
         ],
         align: "left",
         highlight: true,
+        photo: finalHandPhoto,
+        extraPhoto: finalInternalsPhoto,
+        extraLabel: "INTERNALS · v3.0",
     },
 ];
 
@@ -157,6 +162,21 @@ const TimelineStage = ({ s, index }) => {
                     <div className="absolute top-4 left-4 bg-[#050505] border border-white/20 px-3 py-1.5 font-mono text-[10px] tracking-[0.3em] text-white">
                         {s.version} · {s.codename.toUpperCase()}
                     </div>
+                    {s.extraPhoto && (
+                        <div
+                            className="absolute -bottom-6 -right-6 w-32 sm:w-40 md:w-48 aspect-square border-2 border-[#050505] shadow-2xl"
+                            data-testid={`timeline-stage-${s.codename.toLowerCase()}-image-extra`}
+                        >
+                            <img
+                                src={s.extraPhoto}
+                                alt={`${s.codename} prototype — internals detail`}
+                                className="w-full h-full object-cover"
+                            />
+                            <div className="absolute top-1.5 left-1.5 bg-[#050505]/90 border border-[#ff5e00]/50 px-2 py-0.5 font-mono text-[9px] tracking-[0.25em] text-[#ff5e00]">
+                                {s.extraLabel}
+                            </div>
+                        </div>
+                    )}
                 </div>
             </div>
         </div>
