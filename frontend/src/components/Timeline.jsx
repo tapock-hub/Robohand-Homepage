@@ -1,6 +1,7 @@
 import React from "react";
 import ImagePlaceholder from "./ImagePlaceholder";
 import alphaPhoto from "@/assets/alpha.jpeg";
+import betaPhoto from "@/assets/beta.jpeg";
 
 const stages = [
     {
@@ -29,6 +30,7 @@ const stages = [
             "Rubber-band return tension — improving fatigue life",
         ],
         align: "right",
+        photo: betaPhoto,
     },
     {
         version: "v3.0",
