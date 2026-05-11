@@ -1,6 +1,6 @@
 import React from "react";
 import { ArrowRight, Cpu, Zap, Hand } from "lucide-react";
-import ImagePlaceholder from "./ImagePlaceholder";
+import heroPhoto from "@/assets/hero.jpeg";
 
 const Hero = () => {
     return (
@@ -140,23 +140,13 @@ const Hero = () => {
                         data-aos="fade-left"
                         data-aos-delay="200"
                     >
-                        {/*
-                          🔧 REPLACE THE PLACEHOLDER BELOW WITH YOUR HERO PHOTO.
-                          Suggested: a clean shot of the final plywood RoboHand
-                          model on a dark background.
-                          Example:
-                            <img
-                              src="YOUR_IMAGE.jpg"
-                              alt="RoboHand final plywood prototype"
-                              className="w-full aspect-[4/5] object-cover"
-                            />
-                        */}
                         <div className="relative">
                             <div className="absolute -inset-3 border border-[#ff5e00]/40" />
-                            <ImagePlaceholder
-                                testid="hero-image-placeholder"
-                                label="Final Plywood RoboHand — Hero Shot"
-                                className="w-full aspect-[4/5]"
+                            <img
+                                src={heroPhoto}
+                                alt="Final plywood RoboHand v3.0 — control box and laser-cut hand"
+                                data-testid="hero-image-placeholder"
+                                className="w-full aspect-[4/5] object-cover"
                             />
                             <div className="absolute -bottom-4 -right-4 bg-[#050505] border border-[#00f3ff]/40 px-4 py-2 font-mono text-[10px] tracking-[0.3em] text-[#00f3ff]">
                                 MODEL.v3 / PLYWOOD
