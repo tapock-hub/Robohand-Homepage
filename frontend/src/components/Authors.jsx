@@ -2,6 +2,7 @@ import React from "react";
 import { Wrench, Compass, Github, Linkedin, Mail } from "lucide-react";
 import ImagePlaceholder from "./ImagePlaceholder";
 import alisherPhoto from "@/assets/alisher.jpeg";
+import nazarPhoto from "@/assets/nazar.jpeg";
 
 const authors = [
     {
@@ -18,7 +19,7 @@ const authors = [
         ],
         accent: "#ff5e00",
         testid: "author-nazar-card",
-        photo: null,
+        photo: nazarPhoto,
     },
     {
         name: "Alisher",
