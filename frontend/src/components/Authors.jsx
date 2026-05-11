@@ -1,6 +1,7 @@
 import React from "react";
 import { Wrench, Compass, Github, Linkedin, Mail } from "lucide-react";
 import ImagePlaceholder from "./ImagePlaceholder";
+import alisherPhoto from "@/assets/alisher.jpeg";
 
 const authors = [
     {
@@ -17,6 +18,7 @@ const authors = [
         ],
         accent: "#ff5e00",
         testid: "author-nazar-card",
+        photo: null,
     },
     {
         name: "Alisher",
@@ -32,6 +34,7 @@ const authors = [
         ],
         accent: "#00f3ff",
         testid: "author-alisher-card",
+        photo: alisherPhoto,
     },
 ];
 
@@ -93,11 +96,20 @@ const Authors = () => {
                                              alt="{a.name}"
                                              className="w-full h-full object-cover" />
                                     */}
-                                    <ImagePlaceholder
-                                        testid={`${a.testid}-photo`}
-                                        label={`${a.name} — Portrait`}
-                                        className="w-full h-full min-h-[280px]"
-                                    />
+                                    {a.photo ? (
+                                        <img
+                                            src={a.photo}
+                                            alt={`${a.name} — ${a.role}`}
+                                            data-testid={`${a.testid}-photo`}
+                                            className="w-full h-full min-h-[280px] object-cover grayscale-[15%] contrast-110"
+                                        />
+                                    ) : (
+                                        <ImagePlaceholder
+                                            testid={`${a.testid}-photo`}
+                                            label={`${a.name} — Portrait`}
+                                            className="w-full h-full min-h-[280px]"
+                                        />
+                                    )}
                                     <div
                                         className="absolute top-3 left-3 px-2.5 py-1 font-mono text-[10px] tracking-[0.3em]"
                                         style={{
