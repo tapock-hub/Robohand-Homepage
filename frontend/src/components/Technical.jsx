@@ -9,7 +9,7 @@ import {
     Activity,
     CircuitBoard,
 } from "lucide-react";
-import ImagePlaceholder from "./ImagePlaceholder";
+import circuitPhoto from "@/assets/circuit.jpeg";
 
 const functional = [
     {
@@ -151,16 +151,11 @@ const Technical = () => {
                         className="lg:col-span-5 relative"
                         data-aos="fade-right"
                     >
-                        {/*
-                          🔧 REPLACE WITH YOUR REAL PHOTO of the wired Arduino
-                          board / circuit. Example:
-                            <img src="YOUR_IMAGE.jpg" alt="Arduino circuit"
-                                 className="w-full h-full object-cover" />
-                        */}
-                        <ImagePlaceholder
-                            testid="tech-circuit-placeholder"
-                            label="Arduino + Servo Wiring Macro Shot"
-                            className="w-full h-full min-h-[420px]"
+                        <img
+                            src={circuitPhoto}
+                            alt="Arduino UNO + breadboard wiring inside laser-cut control box"
+                            data-testid="tech-circuit-placeholder"
+                            className="w-full h-full min-h-[420px] object-cover"
                         />
                         <div className="absolute top-4 left-4 bg-[#050505] border border-[#ff5e00]/50 px-3 py-1.5 font-mono text-[10px] tracking-[0.3em] text-[#ff5e00]">
                             CIRCUIT · LIVE
