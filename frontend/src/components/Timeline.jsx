@@ -1,5 +1,6 @@
 import React from "react";
 import ImagePlaceholder from "./ImagePlaceholder";
+import alphaPhoto from "@/assets/alpha.jpeg";
 
 const stages = [
     {
@@ -14,6 +15,7 @@ const stages = [
             "Software logic validated end-to-end",
         ],
         align: "left",
+        photo: alphaPhoto,
     },
     {
         version: "v2.0",
@@ -136,11 +138,20 @@ const TimelineStage = ({ s, index }) => {
                                 : "border border-white/10"
                         }`}
                     />
-                    <ImagePlaceholder
-                        testid={`timeline-stage-${s.codename.toLowerCase()}-image`}
-                        label={`${s.codename} Prototype — ${s.title}`}
-                        className="w-full aspect-[4/3]"
-                    />
+                    {s.photo ? (
+                        <img
+                            src={s.photo}
+                            alt={`${s.codename} prototype — ${s.title}`}
+                            data-testid={`timeline-stage-${s.codename.toLowerCase()}-image`}
+                            className="w-full aspect-[4/3] object-cover"
+                        />
+                    ) : (
+                        <ImagePlaceholder
+                            testid={`timeline-stage-${s.codename.toLowerCase()}-image`}
+                            label={`${s.codename} Prototype — ${s.title}`}
+                            className="w-full aspect-[4/3]"
+                        />
+                    )}
                     <div className="absolute top-4 left-4 bg-[#050505] border border-white/20 px-3 py-1.5 font-mono text-[10px] tracking-[0.3em] text-white">
                         {s.version} · {s.codename.toUpperCase()}
                     </div>
